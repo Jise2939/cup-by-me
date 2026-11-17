@@ -550,7 +550,11 @@ $('reset-view').addEventListener('click', () => {
 for (const button of document.querySelectorAll('.rules-open')) {
   button.addEventListener('click', () => $('rules').showModal());
 }
-$('enter').addEventListener('click', () => $('entry').showModal());
+const entryMessage = $('entry-message');
+$('enter').addEventListener('click', () => {
+  entryMessage.textContent = '';
+  $('entry').showModal();
+});
 $('download').addEventListener('click', () => {
   render();
   const link = document.createElement('a');
@@ -558,40 +562,15 @@ $('download').addEventListener('click', () => {
   link.download = 'cup-by-me-artwork.png';
   link.click();
 });
-$('entry-form').addEventListener('submit', async (event) => {
+$('entry-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  const form = event.currentTarget;
-  const submit = form.querySelector('[type=submit]');
-  const message = $('entry-message');
-  if (submit.disabled) return;
-  const values = new FormData(form);
   const design = history[revision];
   if (design.template === null && paperColor(design) === blankPaper && !design.edits.some((edit) => edit.kind !== 'erase')) {
-    message.textContent = 'Add artwork or choose a template before submitting.';
+    entryMessage.textContent = 'Add artwork or choose a template to preview your entry.';
     return;
   }
-  render();
-  submit.disabled = true;
-  message.textContent = 'Sending your design…';
-  try {
-    const response = await fetch('/api/entries', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: values.get('name'), email: values.get('email'),
-        image: sheet.toDataURL('image/png'),
-        consent: values.get('consent') === 'on', rights: values.get('rights') === 'on'
-      })
-    });
-    if (!response.ok) throw new Error('Entry failed');
-    const { id } = await response.json();
-    form.reset();
-    message.textContent = `Entry ${id} received and pending review.`;
-  } catch {
-    message.textContent = 'Your entry could not be sent. Try again or download your artwork.';
-  } finally {
-    submit.disabled = false;
-  }
+  event.currentTarget.reset();
+  entryMessage.textContent = 'Entry preview complete. You can download your artwork below.';
 });
 
 selectTool('draw');
