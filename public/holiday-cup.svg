@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 350" fill="none">
+<defs>
+ <linearGradient id="paper"><stop stop-color="#dbad76"/><stop offset=".24" stop-color="#ffebbe"/><stop offset=".57" stop-color="#fff3d2"/><stop offset="1" stop-color="#d5a673"/></linearGradient>
+ <linearGradient id="lid"><stop stop-color="#351e1a"/><stop offset=".4" stop-color="#724434"/><stop offset="1" stop-color="#3e201b"/></linearGradient>
+ <path id="star" d="M0-15q1 14 13 15Q1 2 0 15-2 2-13 0-2-2 0-15Z"/>
+ <g id="snow" stroke-linecap="round"><path d="M0-13v26m-11-19 22 12m-22 0 22-12M-4-9l4 4 4-4m-8 18 4-4 4 4"/></g>
+ <clipPath id="wrap"><path d="M140 112Q234 141 333 112L311 284Q233 315 163 283Z"/></clipPath>
+</defs>
+<g stroke="#f4c879" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+ <use href="#star" transform="translate(91 98) scale(1.25)"/><use href="#star" transform="translate(396 188) scale(1.35)"/><use href="#star" transform="translate(337 32) scale(.75)"/><use href="#star" transform="translate(84 248) scale(.64)"/><use href="#snow" transform="translate(419 99) scale(.75)"/>
+ <path d="M113 303c-39-4-67-21-46-29 19-7 28 27-39 9m378-33c23 6 44-10 31-19-11-8-21 13 8 22m-352-88-13-6m17 20-19 2m290 112 19 6m-15-19 13-2"/>
+ <path d="M194 51c-23-16 14-19 0-39m29 34c-13-12 13-26 5-39" opacity=".9"/>
+ <circle cx="104" cy="130" r="2" fill="#f4c879"/><circle cx="381" cy="134" r="2" fill="#f4c879"/><circle cx="121" cy="217" r="2" fill="#f4c879"/><circle cx="347" cy="312" r="2" fill="#f4c879"/>
+</g>
+<g transform="rotate(12 242 174)">
+ <path d="M146 123q89 17 187-1l-23 170q-71 31-141-2Z" fill="#571823" opacity=".42" transform="translate(8 9)"/>
+ <path d="M140 112Q234 141 333 112L311 284Q233 315 163 283Z" fill="url(#paper)" stroke="#47241c" stroke-width="2.5"/>
+ <g clip-path="url(#wrap)">
+ <path d="M131 158q106 36 212-2l-8 93q-108 35-195-3Z" fill="#ad2937"/>
+ <path d="M137 166q90 34 200 0m-193 72q92 36 184 3" stroke="#f2c37a" stroke-width="2" stroke-dasharray="4 4"/>
+ <g stroke="#f8db9c" stroke-width="1.7"><use href="#star" transform="translate(167 207) scale(.65)"/><use href="#star" transform="translate(306 209) scale(.75)"/><use href="#star" transform="translate(253 272) scale(.65)"/><use href="#snow" transform="translate(219 151) scale(.55)"/><use href="#snow" transform="translate(283 283) scale(.58)"/><use href="#snow" transform="translate(187 266) scale(.6)"/></g>
+ <path d="M208 219c16 7 40 10 62-3m-49 13c14 3 26 3 38 0" stroke="#f8db9c" stroke-linecap="round" stroke-width="2"/>
+ <text x="237" y="213" text-anchor="middle" fill="#fff2ce" font-family="Georgia,serif" font-style="italic" font-size="24">Be merry!</text>
+ </g>
+ <path d="M133 94l12-20q86-31 183-2l11 23 4 18q-3 18-107 18-103-2-107-19Z" fill="url(#lid)" stroke="#3c2420" stroke-width="2.5"/>
+ <ellipse cx="236" cy="78" rx="91" ry="18" fill="#805040" stroke="#3c2420" stroke-width="2.5"/>
+ <path d="M142 97q93 29 189 0m-198 11q98 29 205 0m-154-34q63-14 115 3" stroke="#d9a578" stroke-opacity=".59" stroke-width="1.6" stroke-linecap="round"/>
+ <ellipse cx="265" cy="77" rx="21" ry="4" fill="#40241e"/>
+</g>
+</svg>

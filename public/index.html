@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a62332">
+<meta name="description" content="Design a holiday coffee cup for Café Near Me. Draw, stamp and spin your creation, then enter Cup By Me.">
+<title>Cup By Me · Café Near Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Handlee&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="cup-model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#studio">Skip to the studio</a>
+<header class="top"><div class="shell header"><a class="brand" href="#" aria-label="Café Near Me home"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 15h19v5a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8zm19 2h3a3 3 0 1 1 0 6h-4M2 30h25M11 11c-6-5 7-5 2-10m5 11c-4-4 5-5 3-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Café Near Me</a><button class="plain rules-open">Contest details <span aria-hidden="true">↗</span></button></div></header>
+<main>
+<section class="hero" aria-labelledby="title"><div class="shell hero-content">
+<div class="hero-copy"><div class="eyebrow"><span></span> THE HOLIDAY CUP CONTEST</div><h1 id="title">Cup By Me</h1><p>Make a little holiday magic. Design a cup that could be served at Café Near Me.</p><a class="button cream" href="#studio">Design my cup <span aria-hidden="true">↓</span></a></div>
+<img class="hero-art" src="holiday-cup.svg" width="490" height="350" alt="">
+</div></section>
+<section class="shell studio" id="studio" aria-labelledby="studio-title">
+<div class="section-head"><div><p class="eyebrow">CUP BY ME / DESIGN STUDIO</p><h2 id="studio-title">Make it yours.</h2><p>Draw on the wrap, repeat your marks, and spin the cup to see every side.</p></div><button class="button red" id="enter">Enter competition <span aria-hidden="true">↗</span></button></div>
+<div class="workbench">
+<section class="preview" aria-labelledby="preview-title">
+<div class="preview-head"><h3 id="preview-title">Your cup</h3><span class="preview-tag" id="preview-mode">360° preview</span></div>
+<div class="stage"><span class="twinkle t1" aria-hidden="true">✧</span><span class="twinkle t2" aria-hidden="true">✦</span><canvas id="cup" width="500" height="430" tabindex="0" role="img" aria-label="Interactive coffee cup preview" aria-describedby="cup-help"></canvas><span class="twinkle t3" aria-hidden="true">✧</span></div>
+<div class="rotation"><p id="cup-help">Drag to turn the cup. Use the arrow keys when the cup is focused.</p><button id="reset-view" type="button" class="plain">Reset view</button></div>
+</section>
+<section class="editor" aria-labelledby="editor-title">
+<h3 id="editor-title">Design tools</h3>
+<div class="tool-heading"><h4>Customize</h4><div class="history-tools"><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button><button id="clear-canvas" type="button">Clear canvas</button></div></div>
+<div class="tools" role="group" aria-label="Artwork tools"><button type="button" data-tool="draw" aria-pressed="true">Draw</button><button type="button" data-tool="stamp" aria-pressed="false">Stamp</button><button type="button" data-tool="text" aria-pressed="false">Text</button><button type="button" data-tool="erase" aria-pressed="false">Erase</button></div>
+<div class="settings">
+<label>Cup color <input type="color" id="paper" value="#fff6e3"></label>
+<label id="ink-option">Ink <input type="color" id="ink" value="#a62332"></label>
+<label id="auto-option" class="toggle"><input type="checkbox" id="auto-ink" checked title="Match the ink for new marks to the cup color"> Auto ink</label>
+<label>Size <input type="range" id="size" min="6" max="65" value="18"></label><label id="stamp-option" hidden>Stamp <select id="stamp"><option value="star">Star</option><option value="snow">Snowflake</option><option value="bean">Coffee bean</option><option value="heart">Heart</option><option value="tree">Fir tree</option><option value="ribbon">Ribbon</option><option value="steam">Coffee steam</option></select></label><label id="text-option" hidden>Text <input id="words" maxlength="40" placeholder="Season’s greetings"></label>
+<label id="repeat-option">Around the cup <select id="repeat"><option value="1">Single</option><option value="2">Two sides</option><option value="4">Repeat ×4</option></select></label></div>
+<canvas id="artwork" width="900" height="360" tabindex="0" aria-label="Cup wrap drawing area" aria-describedby="art-help"></canvas>
+<p class="help" id="art-help"></p><p class="sr-only" id="status" role="status"></p>
+<details class="template-drawer"><summary>Seasonal templates</summary><div class="template-heading"><p>Start with a pattern you can draw over or erase.</p><div><button id="prev-template" type="button" aria-label="Previous templates">‹</button><button id="next-template" type="button" aria-label="More templates">›</button></div></div>
+<div class="templates" id="templates" aria-label="Seasonal templates"></div>
+</details>
+</section>
+</div></section>
+</main>
+<footer><div class="shell footer"><a class="brand" href="#">Café Near Me</a><span>Cup By Me · Annual holiday cup contest</span><button class="plain rules-open">Contest details ↗</button></div></footer>
+<dialog id="rules" aria-labelledby="rules-title"><form method="dialog"><button class="close" aria-label="Close contest details">×</button></form><h2 id="rules-title">Contest details</h2><p>Make an original holiday cup and send in your artwork from the studio. Café Near Me will choose its favorite design to feature on a seasonal cup.</p><p>The featured artist also wins a Café Near Me gift card. Include an email address so the café can contact you. Use artwork you created or have permission to include in a printed contest design. Leave out third-party logos and characters unless you have permission, and avoid personal information, hate, harassment, and explicit imagery. Entries are private and subject to review before being featured.</p></dialog>
+<dialog id="entry" aria-labelledby="entry-title"><form method="dialog"><button class="close" aria-label="Close entry form">×</button></form><h2 id="entry-title">Enter your cup</h2><form id="entry-form"><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="150"></label><label class="check"><input name="rights" type="checkbox" required> I own or have permission to use every element in this design, including for a featured printed cup.</label><label class="check"><input name="consent" type="checkbox" required> I agree to the contest content rules and may be contacted about my entry.</label><button class="button red" type="submit">Submit my design ↗</button></form><p id="entry-message" role="status"></p><button id="download" class="plain" type="button">Download my artwork ↓</button></dialog>
+</body>
+</html>
