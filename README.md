@@ -14,10 +14,6 @@ The project explores participatory design by allowing visitors to create their o
 - Interactive 2D fallback preview
 - Artwork download and contest entry preview
 
-## Technologies
-
-HTML, CSS, JavaScript, Canvas API, and WebGL.
-
 ## Live Project
 
 [Open the design studio](https://jise2939.github.io/cup-by-me/)
